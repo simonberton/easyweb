@@ -1,5 +1,14 @@
+parameters:
+    env(TRUSTED_PROXIES): ''
+    env(TRUSTED_HOSTS): ''
+
 framework:
     secret: '%env(APP_SECRET)%'
+
+    # Formerly handled in public/index.php; set the TRUSTED_PROXIES / TRUSTED_HOSTS env vars to enable.
+    trusted_proxies: '%env(TRUSTED_PROXIES)%'
+    trusted_headers: ['x-forwarded-for', 'x-forwarded-port', 'x-forwarded-proto']
+    trusted_hosts: '%env(TRUSTED_HOSTS)%'
     #csrf_protection: true
     #http_method_override: true
 

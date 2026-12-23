@@ -1,21 +1,20 @@
 doctrine:
     dbal:
-        # configure these for your database server
+        # The server version is taken from the "serverVersion" parameter of DATABASE_URL
+        # (see dist.env). DBAL 4 needs it to match the real server, e.g. "10.6.14-MariaDB" or "8.4".
         driver: 'pdo_mysql'
-        server_version: '5.7'
         charset: utf8mb4
         default_table_options:
             charset: utf8mb4
-            collate: utf8mb4_unicode_ci
+            collation: utf8mb4_unicode_ci
         url: '%env(resolve:DATABASE_URL)%'
     orm:
-        auto_generate_proxy_classes: true
         naming_strategy: doctrine.orm.naming_strategy.underscore
         auto_mapping: true
+        use_schema_editor_api: true
         mappings:
             App:
                 is_bundle: false
                 type: attribute
                 dir: '%kernel.project_dir%/src'
                 prefix: 'App'
-                alias: App

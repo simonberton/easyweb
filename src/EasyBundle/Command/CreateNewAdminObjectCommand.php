@@ -210,7 +210,7 @@ namespace App\Controller\Admin;
 use App\EasyBundle\Library\AbstractAdminController;
 use App\EasyBundle\Library\AbstractService;
 use App\Service\%1$sService;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route(path: "/admin/%2$s", name: "admin_%2$s_")]

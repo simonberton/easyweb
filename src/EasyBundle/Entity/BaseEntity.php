@@ -30,11 +30,11 @@ abstract class BaseEntity
     private $slug;
 
     #[Timestampable(on: 'create')]
-    #[ORM\Column(name: 'created_at', type: 'datetime', nullable: false)]
+    #[ORM\Column(name: 'created_at', type: 'datetime_immutable', nullable: false)]
     private \DateTimeInterface $createdAt;
 
     #[Timestampable(on: 'update')]
-    #[ORM\Column(name: 'modified_at', type: 'datetime', nullable: true)]
+    #[ORM\Column(name: 'modified_at', type: 'datetime_immutable', nullable: true)]
     private ?\DateTimeInterface $modifiedAt = null;
 
     #[ORM\Column(name: 'description', type: 'string', length: 256, nullable: true)]

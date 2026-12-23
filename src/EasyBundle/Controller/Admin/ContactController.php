@@ -7,7 +7,7 @@ use App\EasyBundle\Service\ContactService;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
@@ -54,23 +54,23 @@ class ContactController extends AbstractController
     #[Route(path: '/', name: 'index')]
     public function index(Request $request)
     {
-        $page = (int)$request->get('page', 1);
+        $page = (int)$request->query->get('page', 1);
         if ($page < 1) {
             $page = 1;
         }
 
-        $limit = (int)$request->get('limit', $this->getLimit());
+        $limit = (int)$request->query->get('limit', $this->getLimit());
         if (!$limit) {
             $limit = $this->getLimit();
         }
 
-        $filter = (string)$request->get('f');
+        $filter = (string)$request->query->get('f');
 
-        $data = $this->service->getAll($filter, $page, $limit, (string)$request->get('sort'), (string)$request->get('dir'));
+        $data = $this->service->getAll($filter, $page, $limit, (string)$request->query->get('sort'), (string)$request->query->get('dir'));
 
         $paginationData = [
             'currentPage' => $page,
-            'url' => $request->get('_route'),
+            'url' => $request->attributes->get('_route'),
             'nbPages' => ceil($data['total'] / $limit),
             'currentCount' => count($data['data']),
             'totalCount' => $data['total'],

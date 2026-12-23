@@ -22,23 +22,17 @@ class AssetImage
     #[ORM\Column(name: 'image_mime_type', type: 'string', length: 32, nullable: false)]
     private $mimeType;
 
-    /**
-     * @Gedmo\Timestampable(on="create")
-     */
-    #[ORM\Column(name: 'image_created_at', type: 'datetime', nullable: false)]
+    #[Gedmo\Timestampable(on: 'create')]
+    #[ORM\Column(name: 'image_created_at', type: 'datetime_immutable', nullable: false)]
     #[Assert\DateTime]
     private $createdAt;
 
-    /**
-     * @Gedmo\Timestampable(on="update")
-     */
-    #[ORM\Column(name: 'image_modified_at', type: 'datetime', nullable: false)]
+    #[Gedmo\Timestampable(on: 'update')]
+    #[ORM\Column(name: 'image_modified_at', type: 'datetime_immutable', nullable: false)]
     #[Assert\DateTime]
     private $modifiedAt;
 
-    /**
-     * @Gedmo\Blameable(on="create")
-     */
+    #[Gedmo\Blameable(on: 'create')]
     #[ORM\Column(name: 'image_created_by', type: 'string', length: 128, nullable: true)]
     #[Assert\Length(max: 128)]
     private $createdBy;
