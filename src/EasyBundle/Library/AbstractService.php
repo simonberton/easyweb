@@ -97,8 +97,10 @@ abstract class AbstractService
 
         try {
             // We must set dates and slug if entity has it
-            $entity->setCreatedAt(new \DateTime());
-            $entity->setModifiedAt(new \DateTime());
+            $entity->setCreatedAt(new \DateTimeImmutable());
+            if (method_exists($entity, 'setModifiedAt')) {
+                $entity->setModifiedAt(new \DateTimeImmutable());
+            }
             if (method_exists($entity, 'setSlug')) {
                 $entity->setSlug($entity->getTitle());
             }

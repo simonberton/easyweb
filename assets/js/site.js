@@ -7,7 +7,7 @@ require('@fortawesome/fontawesome-free/css/all.min.css');
 require('magnific-popup/dist/magnific-popup.css');
 
 
-import 'bootstrap';
+import { Collapse, ScrollSpy } from 'bootstrap';
 
 require('jquery.easing');
 require('magnific-popup/dist/jquery.magnific-popup.js');
@@ -31,15 +31,20 @@ require('magnific-popup/dist/jquery.magnific-popup.js');
   });
 
   // Closes responsive menu when a scroll trigger link is clicked
+  // (Bootstrap 5 no longer registers jQuery plugins, so its own API is used)
   $('.js-scroll-trigger').click(function() {
-    $('.navbar-collapse').collapse('hide');
+    document.querySelectorAll('.navbar-collapse.show').forEach(function(element) {
+      Collapse.getOrCreateInstance(element).hide();
+    });
   });
 
   // Activate scrollspy to add active class to navbar items on scroll
-  $('body').scrollspy({
-    target: '#mainNav',
-    offset: 75
-  });
+  if (document.querySelector('#mainNav')) {
+    new ScrollSpy(document.body, {
+      target: '#mainNav',
+      rootMargin: '-75px 0px -25%'
+    });
+  }
 
   // Collapse Navbar
   var navbarCollapse = function() {

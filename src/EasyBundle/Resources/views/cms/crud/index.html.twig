@@ -25,7 +25,7 @@
                                                 <div class="row">
                                                     <div class="col-sm-12">
                                                         <div class="form-group">
-                                                            <input class="form-control" placeholder="{{ 'search'|trans({}, 'easy_cms') }}" type="text" name="f" value="{{ app.request.get('f') }}" autocomplete="off">
+                                                            <input class="form-control" placeholder="{{ 'search'|trans({}, 'easy_cms') }}" type="text" name="f" value="{{ app.request.query.get('f') }}" autocomplete="off">
                                                         </div>
                                                     </div>
                                                 </div>

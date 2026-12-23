@@ -19,7 +19,7 @@ class SiteExtension extends AbstractExtension
         $this->assetsHelper = new Package(new EmptyVersionStrategy());
     }
 
-    public function getFunctions()
+    public function getFunctions(): array
     {
         return [
             new TwigFunction('upload_image_path', [$this, 'getUploadImagePath'])

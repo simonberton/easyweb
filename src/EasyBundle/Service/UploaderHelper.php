@@ -2,10 +2,10 @@
 
 namespace App\EasyBundle\Service;
 
-use Gedmo\Sluggable\Util\Urlizer;
 use Symfony\Component\Form\Form;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\String\Slugger\AsciiSlugger;
 
 class UploaderHelper
 {
@@ -35,7 +35,7 @@ class UploaderHelper
         $destination = $this->uploadsPath;
         $originalFilename = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
 
-        $newFilename = Urlizer::urlize($originalFilename) . '-' . uniqid() . '.' . $file->guessExtension();
+        $newFilename = (new AsciiSlugger())->slug($originalFilename)->lower() . '-' . uniqid() . '.' . $file->guessExtension();
 
         $result = $file->move(
             $destination,

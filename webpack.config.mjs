@@ -1,7 +1,11 @@
-var Encore = require('@symfony/webpack-encore');
+import { createRequire } from 'node:module';
+import Encore from '@symfony/webpack-encore';
+
+// installed core-js version, so only the polyfills it really ships are injected
+const coreJsVersion = createRequire(import.meta.url)('core-js/package.json').version;
 
 // Manually configure the runtime environment if not already configured yet by the "encore" command.
-// It's useful when you use tools that rely on webpack.config.js file.
+// It's useful when you use tools that rely on the webpack.config.mjs file.
 if (!Encore.isRuntimeEnvironmentConfigured()) {
     Encore.configureRuntimeEnvironment(process.env.NODE_ENV || 'dev');
 }
@@ -56,10 +60,13 @@ Encore
     // enables hashed filenames (e.g. app.abc123.css)
     .enableVersioning(Encore.isProduction())
 
-    // enables @babel/preset-env polyfills
-    .configureBabel(() => {}, {
-        useBuiltIns: 'usage',
-        corejs: 3
+    // injects the core-js polyfills each file needs (Babel 8 dropped
+    // the "useBuiltIns"/"corejs" options from @babel/preset-env)
+    .configureBabel((babelConfig) => {
+        babelConfig.plugins.push(['babel-plugin-polyfill-corejs3', {
+            method: 'usage-global',
+            version: coreJsVersion,
+        }]);
     })
 
     // enables Sass/SCSS support
@@ -80,4 +87,4 @@ Encore
     //.addEntry('admin', './assets/js/admin.js')
 ;
 
-module.exports = Encore.getWebpackConfig();
+export default await Encore.getWebpackConfig();

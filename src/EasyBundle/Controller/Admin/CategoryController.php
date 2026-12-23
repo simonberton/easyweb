@@ -6,7 +6,7 @@ namespace App\EasyBundle\Controller\Admin;
 use App\EasyBundle\Library\AbstractAdminController;
 use App\EasyBundle\Library\AbstractService;
 use App\EasyBundle\Service\CategoryService;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route(path: '/admin/category', name: 'admin_category_')]

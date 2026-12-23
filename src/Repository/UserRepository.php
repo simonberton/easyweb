@@ -29,7 +29,7 @@ class UserRepository extends EntityRepository
      *
      * @return mixed
      */
-    public function getAll(?string $filter, array $orderBy = null, int $limit = null, int $offset = null)
+    public function getAll(?string $filter, ?array $orderBy = null, ?int $limit = null, ?int $offset = null)
     {
         $alias = 't';
 
@@ -39,7 +39,10 @@ class UserRepository extends EntityRepository
 
         if ($orderBy && count($orderBy)) {
             foreach ($orderBy as $field => $dir) {
-                $qb->orderBy(sprintf('%s.%s', $alias, $field), $dir);
+                $qb->orderBy(
+                    sprintf('%s.%s', $alias, $field),
+                    'DESC' === strtoupper((string) $dir) ? \SortDirection::Descending : \SortDirection::Ascending
+                );
             }
         }
 

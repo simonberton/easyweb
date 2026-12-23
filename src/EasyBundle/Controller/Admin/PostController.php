@@ -6,7 +6,7 @@ namespace App\EasyBundle\Controller\Admin;
 use App\EasyBundle\Library\AbstractAdminController;
 use App\EasyBundle\Library\AbstractService;
 use App\EasyBundle\Service\PostService;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 #[Route(path: '/admin/post', name: 'admin_post_')]

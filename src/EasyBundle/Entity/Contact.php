@@ -43,10 +43,8 @@ class Contact
     #[ORM\Column(name: 'contact_is_read', type: 'boolean', nullable: true)]
     private $isRead = false;
 
-    /**
-     * @Gedmo\Timestampable(on="create")
-     */
-    #[ORM\Column(name: 'contact_created_at', type: 'datetime', nullable: false)]
+    #[Gedmo\Timestampable(on: 'create')]
+    #[ORM\Column(name: 'contact_created_at', type: 'datetime_immutable', nullable: false)]
     #[Assert\DateTime]
     private $createdAt;
 

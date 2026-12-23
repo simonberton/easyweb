@@ -1,4 +1,4 @@
-# Easy Web Admin Symfony 7.2
+# Easy Web Admin Symfony 8.2 (PHP 8.6)
 
 Easy web admin comes by default with some basic entities:
 - Contact

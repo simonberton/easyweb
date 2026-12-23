@@ -18,7 +18,7 @@ class AdminExtension extends AbstractExtension
         $this->contactService = $contactService;
     }
 
-    public function getFunctions()
+    public function getFunctions(): array
     {
         return [
             new TwigFunction('get_sidebar', [$this, 'getSidebar'], ['is_safe' => ['html']]),

@@ -3,8 +3,10 @@
 
 namespace App\EasyBundle\Message;
 
+use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 use Symfony\Component\Mime\Email;
 
+#[AsMessageHandler]
 class SendContactEmailHandler
 {
     private CONST EMAIL_FROM = 'from@example.com';
